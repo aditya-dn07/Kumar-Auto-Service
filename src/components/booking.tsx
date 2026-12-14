@@ -79,14 +79,14 @@ export function BookingProvider({ children }: { children: ReactNode }) {
           <form ref={form} key={`${options.service}-${options.location}`} onSubmit={(event) => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
-            setRequest(`KUMAR AUTO SERVICES — BOOKING ENQUIRY\n\nName: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\nWorkshop: ${data.get("location")}\nService: ${data.get("service")}\nVehicle: ${data.get("vehicle")}\nPreferred date: ${data.get("date") || "Please advise availability"}\n\nWork required:\n${data.get("message")}\n\nThis is an enquiry. Booking and availability must be confirmed with the workshop.`);
+            setRequest(`KUMAR AUTO SERVICES BOOKING ENQUIRY\n\nName: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\nWorkshop: ${data.get("location")}\nService: ${data.get("service")}\nVehicle: ${data.get("vehicle")}\nPreferred date: ${data.get("date") || "Please advise availability"}\n\nWork required:\n${data.get("message")}\n\nThis is an enquiry. Booking and availability must be confirmed with the workshop.`);
           }}>
             <div className="form-grid">
               <label>Your name<input name="name" autoComplete="name" required placeholder="Full name" maxLength={100} /></label>
               <label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" maxLength={200} /></label>
               <label>Phone number<input name="phone" type="tel" autoComplete="tel" required placeholder="Your contact number" maxLength={30} /></label>
               <label>Preferred workshop<select aria-label="Preferred workshop" name="location" defaultValue={options.location || "No preference"}><option>No preference</option><option>Lower Hutt</option><option>Upper Hutt</option></select></label>
-              <label>Service<select aria-label="Service" name="service" defaultValue={options.service || "Not sure — please advise"}>{options.service && !serviceCategories.some((service) => service.name === options.service) && <option>{options.service}</option>}{serviceCategories.map((service) => <option key={service.slug}>{service.name}</option>)}<option>Not sure — please advise</option></select></label>
+              <label>Service<select aria-label="Service" name="service" defaultValue={options.service || "Not sure, please advise"}>{options.service && !serviceCategories.some((service) => service.name === options.service) && <option>{options.service}</option>}{serviceCategories.map((service) => <option key={service.slug}>{service.name}</option>)}<option>Not sure, please advise</option></select></label>
               <label>Preferred date<input name="date" type="date" min={new Date().toLocaleDateString("en-CA", { timeZone: "Pacific/Auckland" })} /></label>
               <label className="form-wide">Vehicle details<input name="vehicle" required placeholder="Make, model, year and registration" maxLength={200} /></label>
               <label className="form-wide">What can we help with?<textarea name="message" required rows={3} placeholder="Tell us what you’ve noticed or what work you need. For trucks, include the vehicle size." maxLength={3000} /></label>

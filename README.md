@@ -8,7 +8,8 @@ The homepage now reproduces the supplied **index (3).html**. Its section order, 
 
 - `src/app/page.tsx`: reference homepage, rendered on the server.
 - `src/app/globals.css`: the reference CSS plus supporting enquiry/service-page styles. Tailwind theme and utilities remain enabled; its reset is omitted to preserve the supplied HTML’s browser layout.
-- `src/components/header.tsx`: React-controlled responsive navigation and dropdowns, with keyboard and outside-click handling.
+- `src/components/header.tsx` and `header.module.css`: compact category-based service dropdown with the original per-service Lower Hutt / Upper Hutt links, an anchored location dropdown and mobile accordions. Desktop menus and categories open on hover; mobile menus open on click or tap. There is no global workshop filter. Keyboard, outside-click and focus dismissal are supported; mobile navigation uses one scroll area.
+- `src/components/mobile-navigation.tsx` and `mobile-navigation.module.css`: dedicated full-screen phone/tablet menu with a branded header, a compact ordered navigation list, a separate category screen, per-service workshop links, and a booking button that stays visible. Native dialog behaviour traps focus, supports Escape and restores page scrolling when closed.
 - `src/components/home-services.tsx`: the reference service cards and facts strip.
 - `src/components/brand-icon.tsx`: the exact inline SVG icon shapes from the reference.
 - `src/components/footer.tsx`: matching footer.
@@ -48,6 +49,7 @@ npm run lint
 npm run typecheck
 npm run build
 node scripts/check-ui.mjs
+node scripts/check-navigation.mjs
 node scripts/compare-reference.mjs
 ```
 

@@ -6,6 +6,7 @@ const baseURL = process.env.CHECK_URL || "http://localhost:3000";
 const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
 const errors = [];
+const source = JSON.parse(await fs.readFile("src/lib/navigation.json", "utf8"));
 page.on("pageerror", (error) => errors.push(error.message));
 await fs.mkdir("artifacts", { recursive: true });
 
@@ -19,8 +20,8 @@ try {
 
   await page.getByRole("button", { name: "Services", exact: true }).click();
   await page.locator("#svc-panel").waitFor({ state: "visible" });
-  assert.equal(await page.locator(".group").count(), 5);
-  assert.equal(await page.locator(".group").first().locator(".chips").first().locator("a").count(), 2);
+  assert.equal(await page.locator("[data-category-button]").count(), 5);
+  assert.equal(await page.locator("[data-service-link]:visible").count(), 4);
   await page.screenshot({ path: "artifacts/services-menu.png" });
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("#svc-panel").isVisible(), false);
@@ -29,12 +30,11 @@ try {
   await page.keyboard.press("ArrowDown");
   await page.locator("#svc-panel a").first().waitFor();
   assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Tyres");
-  const serviceURLs = [...new Set(await page.locator(".group li > a").evaluateAll((links) => links.map((link) => link.getAttribute("href"))))];
+  const serviceURLs = [...new Set(source.flatMap((group) => group.services.map((service) => `/services/${service.name.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`)))];
   for (const url of serviceURLs) {
     const result = await page.request.get(baseURL + url);
     assert.equal(result.status(), 200, `${url} should resolve`);
   }
-  const source = JSON.parse(await fs.readFile("src/lib/navigation.json", "utf8"));
   const slugify = (value) => value.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const locationURLs = [...new Set(source.flatMap((group) => group.services.flatMap((service) => service.locations.map((name) => `/services/${slugify(name)}`))))];
   for (const url of locationURLs) assert.equal((await page.request.get(baseURL + url)).status(), 200, url);
@@ -42,7 +42,7 @@ try {
   await page.getByRole("button", { name: "Our Locations", exact: true }).click();
   assert.equal(await page.locator("#loc-panel").isVisible(), true);
   assert.equal(await page.locator("#svc-panel").isVisible(), false);
-  await page.getByRole("button", { name: "Close locations menu" }).click();
+  await page.keyboard.press("Escape");
   assert.equal(await page.locator("#loc-panel").isVisible(), false);
 
   await page.getByRole("button", { name: "Request a Booking", exact: true }).first().click();
@@ -82,11 +82,12 @@ try {
   await page.screenshot({ path: "artifacts/home-mobile-viewport.png" });
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("button", { name: "Services", exact: true }).click();
-  assert.equal(await page.locator("#svc-panel").isVisible(), true);
-  const mobileMenuBounds = await page.locator("#svc-panel").boundingBox();
+  assert.equal(await page.locator("#mobile-services-panel").isVisible(), true);
+  await page.locator("[data-mobile-category]").first().click();
+  const mobileMenuBounds = await page.locator("#mobile-services-panel").boundingBox();
   assert.ok(mobileMenuBounds.x >= 0 && mobileMenuBounds.x + mobileMenuBounds.width <= 390);
   await page.screenshot({ path: "artifacts/mobile-navigation.png" });
-  await page.locator(".group li > a").first().click();
+  await page.locator("[data-mobile-service-link]:visible").first().click();
   await page.waitForURL("**/services/tyres");
   assert.match(await page.locator("h1").textContent(), /TYRES/);
   assert.equal(await page.getByRole("button", { name: "Open menu" }).count(), 1);
