@@ -1,0 +1,132 @@
+[
+  {
+    "name": "Tyres",
+    "services": [
+      {
+        "locations": [
+          "Tyres Lower Hutt",
+          "Tyres Upper Hutt"
+        ],
+        "name": "Tyres"
+      },
+      {
+        "locations": [
+          "Truck Tyres Lower Hutt",
+          "Truck Tyres Upper Hutt"
+        ],
+        "name": "Truck Tyres"
+      },
+      {
+        "locations": [
+          "Wheel Alignment & Balancing Lower Hutt",
+          "Wheel Alignment & Balancing Upper Hutt"
+        ],
+        "name": "Wheel Alignment & Balancing"
+      },
+      {
+        "locations": [
+          "Mag Wheels & Alloy Wheel Supply Lower Hutt",
+          "Mag Wheels & Alloy Wheel Supply Upper Hutt"
+        ],
+        "name": "Mag Wheels & Alloy Wheel Supply"
+      }
+    ]
+  },
+  {
+    "name": "Panel & Paint",
+    "services": [
+      {
+        "locations": [
+          "Panel & Paint Lower Hutt",
+          "Panel & Paint Upper Hutt"
+        ],
+        "name": "Panel & Paint"
+      },
+      {
+        "locations": [
+          "Collision & Accident Repairs Lower Hutt",
+          "Collision & Accident Repairs Upper Hutt"
+        ],
+        "name": "Collision & Accident Repairs"
+      },
+      {
+        "locations": [
+          "Car Painting & Refinishing Lower Hutt",
+          "Car Painting & Refinishing Upper Hutt"
+        ],
+        "name": "Car Painting & Refinishing"
+      }
+    ]
+  },
+  {
+    "name": "Car Services",
+    "services": [
+      {
+        "locations": [
+          "Car Servicing & Repairs Lower Hutt",
+          "Car Servicing & Repairs Upper Hutt"
+        ],
+        "name": "Car Servicing & Repairs"
+      },
+      {
+        "locations": [
+          "Hybrid Servicing Lower Hutt",
+          "Hybrid Servicing Upper Hutt"
+        ],
+        "name": "Hybrid Servicing"
+      },
+      {
+        "locations": [
+          "Car & Truck Batteries Lower Hutt",
+          "Car & Truck Batteries Upper Hutt"
+        ],
+        "name": "Car & Truck Batteries"
+      }
+    ]
+  },
+  {
+    "name": "Truck Services",
+    "services": [
+      {
+        "locations": [
+          "Truck Servicing & Repairs Lower Hutt",
+          "Truck Servicing & Repairs Upper Hutt"
+        ],
+        "name": "Truck Servicing & Repairs"
+      },
+      {
+        "locations": [
+          "Car & Truck Batteries Lower Hutt",
+          "Car & Truck Batteries Upper Hutt"
+        ],
+        "name": "Car & Truck Batteries"
+      },
+      {
+        "locations": [
+          "Truck & Commercial Bodywork Lower Hutt",
+          "Truck & Commercial Bodywork Upper Hutt"
+        ],
+        "name": "Truck & Commercial Bodywork"
+      }
+    ]
+  },
+  {
+    "name": "WoF & COF",
+    "services": [
+      {
+        "locations": [
+          "WoF Inspections Lower Hutt",
+          "WoF Inspections Upper Hutt"
+        ],
+        "name": "WoF Inspections"
+      },
+      {
+        "locations": [
+          "Truck CoF Preparation & Repairs Lower Hutt",
+          "Truck CoF Preparation & Repairs Upper Hutt"
+        ],
+        "name": "Truck CoF Preparation & Repairs"
+      }
+    ]
+  }
+]
